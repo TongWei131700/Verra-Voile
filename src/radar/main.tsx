@@ -67,7 +67,9 @@ const date = (value: string) => formatDate.format(new Date(value))
 const period = (report: Pick<Report, 'windowStart' | 'windowEnd'>) => date(report.windowStart) + ' – ' + date(report.windowEnd)
 
 function group(source: string) {
-  if (source === 'GitHub' || source === 'Hacker News') return source
+  if (source === 'GitHub') return source
+  if (source === 'Hacker News' || source === 'DEV Community') return 'Hacker News'
+  if (source === 'npm Registry') return '套件發布'
   return '官方更新'
 }
 
@@ -111,7 +113,7 @@ function ReportEntries({ report, example = false }: { report: Report; example?: 
         {entries.length === 0 && <div className="empty">{report.successfulQueries ? '這一週沒有符合條件的結果。' : '沒有可顯示的結果，請檢查來源查詢狀態。'}</div>}
         {entries.map((entry, index) => <article className="card" key={entry.url || index}>
           <div className="evidence">{entry.evidence.map((e, i) => <span key={i} className="signal" data-source={group(e.source)}>
-            {group(e.source) === 'GitHub' ? '🔥 熱門專案' : group(e.source) === 'Hacker News' ? '💬 社群討論' : '🚀 官方更新'}
+            {group(e.source) === 'GitHub' ? '🔥 熱門專案' : group(e.source) === 'Hacker News' ? '💬 社群討論' : group(e.source) === '套件發布' ? '📦 套件發布' : '🚀 官方更新'}
           </span>)}</div>
           <h2>{entry.url ? <a href={entry.url} target="_blank" rel="noreferrer">{entry.title}</a> : entry.title}</h2>
           {entry.brief ? <>

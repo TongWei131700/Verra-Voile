@@ -1,9 +1,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 
 // 所有 /uploads 和 /api 请求均代理到后端，前端不存任何数据
 export default defineConfig({
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        radar: fileURLToPath(new URL('./radar/index.html', import.meta.url)),
+      },
+    },
+  },
   server: {
     proxy: {
       '/api': {

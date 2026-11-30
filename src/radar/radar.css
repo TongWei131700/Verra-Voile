@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 Inter, "PingFang TC", system-ui, sans-serif; }
+button, input, select { font: inherit; }
+button, select, .import { cursor: pointer; }
+.radar {
+  --background: #f6f8f7; --surface: #fff; --text: #182621; --muted: #52635c;
+  --border: #dae3df; --accent: #155b4b; --tint: #e3f0e9; --hero: #eaf4ef;
+  --hot: #fff0df; --hot-text: #843706; --discussion: #e8effd; --discussion-text: #304b82;
+  min-height: 100vh; background: var(--background); color: var(--text); color-scheme: light;
+}
+.radar[data-theme="dark"] {
+  --background: #111817; --surface: #17211f; --text: #eff7f3; --muted: #aebeb7;
+  --border: #354540; --accent: #a2e0ca; --tint: #233d35; --hero: #1a2b26;
+  --hot: #3b2b22; --hot-text: #ffcd9e; --discussion: #25344b; --discussion-text: #c3d6fa;
+  color-scheme: dark;
+}
+.shell { width: min(100% - 36px, 960px); margin: auto; padding-bottom: 56px; }
+.topbar, .toolbar, .identity, .actions, .date, .archive, .evidence, .sources {
+  display: flex; align-items: center; gap: 10px;
+}
+.topbar, .toolbar { justify-content: space-between; flex-wrap: wrap; }
+.topbar { padding: 20px 0; }
+.identity { font-weight: 700; letter-spacing: -.02em; }
+.mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 8px; background: var(--accent); color: var(--background); font-size: 24px; line-height: 1; }
+.theme, .import, select {
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+  color: var(--text); padding: 6px 11px; font-size: .875rem;
+}
+.import { position: relative; background: var(--accent); border-color: var(--accent); color: var(--background); font-weight: 650; }
+.import input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.import:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hero { padding: clamp(26px, 6vw, 62px); border: 1px solid var(--border); border-radius: 20px; background: var(--hero); }
+.date { flex-wrap: wrap; font-size: .875rem; color: var(--accent); }
+.date span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.date strong { border: 1px solid var(--border); border-radius: 5px; padding: 0 6px; }
+h1 { margin: 12px 0 8px; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.055em; line-height: 1.1; }
+.hero p, .card p { margin: 0; color: var(--muted); }
+.toolbar { margin: 24px 0 14px; }
+.evidence, .sources { flex-wrap: wrap; }
+.archive, .count, .sources { color: var(--muted); font-size: .875rem; }
+.count { margin-bottom: 8px; }
+.card, .empty, .notice { border: 1px solid var(--border); background: var(--surface); padding: 18px 22px; border-radius: 12px; margin: 0 0 10px; overflow-wrap: anywhere; }
+.card h2 { font-size: 1.25rem; margin: 7px 0 4px; line-height: 1.35; }
+.card a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.card h2 a:not(:hover) { text-decoration: none; }
+.sources { margin-top: 10px; gap: 6px 16px; }
+.signal { background: var(--tint); color: var(--accent); font-size: .875rem; font-weight: 650; padding: 2px 8px; border-radius: 5px; }
+.signal[data-source="GitHub"] { background: var(--hot); color: var(--hot-text); }
+.signal[data-source="Hacker News"] { background: var(--discussion); color: var(--discussion-text); }
+@media (max-width: 520px) { .topbar { gap: 8px; } .identity { font-size: .875rem; } }
+
+.toolbar h2 { margin: 0; font-size: 1.25rem; }
+.brief { display: grid; gap: 12px; margin: 14px 0; }
+.brief dt, .raw strong { font-size: .875rem; font-weight: 700; color: var(--accent); }
+.brief dd { margin: 2px 0 0; }
+.example { margin: 14px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.example figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 6px 12px; background: var(--hero); font-weight: 650; font-size: .875rem; }
+.example figcaption span { color: var(--muted); font-weight: 400; }
+.example pre { margin: 0; padding: 12px; overflow-x: auto; background: var(--background); font-size: .875rem; }
+.history { margin-top: 24px; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 14px 18px; }
+.history summary { cursor: pointer; font-weight: 700; }
+.history summary span { margin-inline-start: 8px; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.history-week { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.history-week[open] summary { margin-bottom: 10px; }
+.radar-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.radar-topics button { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.radar-topics button[aria-current="page"] { border-color: var(--accent); color: var(--accent); background: var(--tint); font-weight: 700; }

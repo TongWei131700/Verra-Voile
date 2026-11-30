@@ -4,6 +4,14 @@ node_modules/
 # Build output
 dist/
 dist.tar.gz
+/tmp/
+
+# Local business plans and exported artifacts
+/seed-round-bp*
+/.bp-ppt-build/
+/output/
+/商业计划书/
+/运营资料/
 
 # Deploy scripts
 scripts/deploy.sh

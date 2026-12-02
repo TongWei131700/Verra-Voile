@@ -48,7 +48,7 @@ function startStaticServer() {
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         return res.end(fs.readFileSync(TEMPLATE_PATH))
       }
-      serve(req, res, { next: () => { res.statusCode = 404; res.end('Not found') } })
+      serve(req, res, () => { res.statusCode = 404; res.end('Not found') })
     })
     server.listen(PORT, () => {
       console.log(`  本地服务器: http://localhost:${PORT}`)

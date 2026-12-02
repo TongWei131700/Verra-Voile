@@ -1,0 +1,5 @@
+schema: spec-driven
+
+context: |
+  使用简体中文撰写规格。保留 OpenSpec 英文结构标题、SHALL/MUST 和 WHEN/THEN 关键字。
+  此仓库负责婚礼商城的 React 客户端。跨仓变更的流程见根目录 AGENTS.md。

@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "spec": "openspec",
+    "spec:check": "node .github/require-specs.mjs && openspec validate --all --strict --no-interactive && openspec validate --archived --strict --no-interactive",
     "dev": "vite",
     "build": "vite build",
     "build:seo": "vite build && node scripts/prerender.cjs",
@@ -38,6 +40,7 @@
     "socket.io-client": "^4.8.3"
   },
   "devDependencies": {
+    "@fission-ai/openspec": "2.2.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",

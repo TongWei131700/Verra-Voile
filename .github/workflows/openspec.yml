@@ -1,0 +1,33 @@
+name: OpenSpec
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openspec-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: ${{ github.event_name == 'pull_request' && 'OpenSpec PR gate' || 'OpenSpec validation' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - if: github.event_name == 'pull_request'
+        name: Check PR specification coverage
+        run: node .github/check-spec-coverage.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run spec:check

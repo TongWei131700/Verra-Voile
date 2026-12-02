@@ -36,7 +36,7 @@ const MODULES: ModuleDef[] = [
 // 酒水/宴席历史数据归并到 wine 分组
 const mergeCategoryId = (id: string) => (id === 'dinner' || id === 'catering' ? 'wine' : id)
 
-// 前三个模块使用本地压缩封面图（直接使用，不再预加载原图）
+// 首页分类使用本地压缩封面图
 const COVER_OVERRIDES: Record<string, string> = {
   destination: coverDest,
   team: coverTeam,
@@ -49,8 +49,7 @@ const COVER_OVERRIDES: Record<string, string> = {
 
 export default function Home() {
   const navigate = useNavigate()
-  const [images, setImages] = useState<Record<string, string>>({})
-  const [loading, setLoading] = useState(true)
+  const [images, setImages] = useState<Record<string, string>>(COVER_OVERRIDES)
   const [showLoginModal, setShowLoginModal] = useState(false)
   const [showUserMenu, setShowUserMenu] = useState(false)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -83,7 +82,7 @@ export default function Home() {
       cancelAnimationFrame(rafId)
       el.removeEventListener('scroll', savePos)
     }
-  }, [loading])
+  }, [])
 
   // 检查登录状态
   const checkLoginStatus = () => {
@@ -149,25 +148,8 @@ export default function Home() {
     navigate('/consult')
   }
 
-  // 从 API 获取分类图片（前三个模块固定使用压缩封面图）
+  // 合并分类图片，内置封面优先
   useEffect(() => {
-    setImages(COVER_OVERRIDES)
-
-    // 预加载所有封面图，完成后关闭骨架屏
-    const urls = Object.values(COVER_OVERRIDES)
-    let loaded = 0
-    const total = urls.length
-    const onLoaded = () => {
-      loaded++
-      if (loaded >= total) setLoading(false)
-    }
-    urls.forEach(url => {
-      const img = new Image()
-      img.onload = onLoaded
-      img.onerror = onLoaded
-      img.src = url
-    })
-
     fetch(`${API_BASE}/api/products`)
       .then(res => res.json())
       .then(data => {
@@ -182,10 +164,10 @@ export default function Home() {
       .catch(() => {})
   }, [])
 
-  const itemStyle = (id: string) =>
-    images[id]
-      ? { backgroundImage: `url(${images[id]})` }
-      : { backgroundColor: '#2a2723' }
+  const itemStyle = (id: string) => ({
+    backgroundColor: '#2a2723',
+    backgroundImage: images[id] ? `url(${images[id]})` : undefined,
+  })
 
   const handleConsult = () => {
     trackEvent('consult', { source: 'home' })
@@ -196,7 +178,6 @@ export default function Home() {
   const navigateFromHome = (path: string) => {
     const cache = (window as any).__scrollCache
     if (cache) delete cache[path]
-    navigate(path)
   }
 
   const renderItemContent = (m: ModuleDef) => (
@@ -300,89 +281,6 @@ export default function Home() {
             </nav>
           </aside>
         </>
-      )}
-
-      {/* 骨架屏：复用页面真实结构，文案/logo直接展示，图片区域显示shimmer */}
-      {loading && (
-        <div className="nh-skeleton-overlay">
-          <header className="nh-header">
-            <div className="nh-container">
-              <nav className="nh-menu-nav">
-                <ul className="nh-menu-list">
-                  <li className="nh-logo">
-                    <button type="button" aria-label="首页">
-                      <img src={logoUrl} alt="EuropeWedding" />
-                    </button>
-                  </li>
-                  <li className="nh-user">
-                    <button type="button" className="nh-user__btn" aria-label="用户菜单">
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
-                      </svg>
-                    </button>
-                  </li>
-                </ul>
-              </nav>
-            </div>
-          </header>
-          <main className="nh-skeleton-intro">
-            <section className="nh-desktop-only">
-              {MODULES.slice(0, 3).map(m => (
-                <div key={m.id} className="nh-item nh-skeleton-item">
-                  <div className="nh-skeleton-shimmer" />
-                  <div className="nh-content">
-                    <h2>{m.title}</h2>
-                    <div className="nh-wrapper">
-                      <button type="button">查看</button>
-                      <button type="button">AI规划</button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </section>
-            <section className="nh-desktop-only">
-              {MODULES.slice(3, 6).map(m => (
-                <div key={m.id} className="nh-item nh-skeleton-item">
-                  <div className="nh-skeleton-shimmer" />
-                  <div className="nh-content">
-                    <h2>{m.title}</h2>
-                    <div className="nh-wrapper">
-                      <button type="button">查看</button>
-                      <button type="button">AI规划</button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </section>
-            <section className="nh-desktop-only">
-              {MODULES.slice(6).map(m => (
-                <div key={m.id} className="nh-item nh-skeleton-item">
-                  <div className="nh-skeleton-shimmer" />
-                  <div className="nh-content">
-                    <h2>{m.title}</h2>
-                    <div className="nh-wrapper">
-                      <button type="button">查看</button>
-                      <button type="button">AI规划</button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </section>
-            {MODULES.map(m => (
-              <section key={m.id} className="nh-mobile-only nh-skeleton-item">
-                <div className="nh-skeleton-shimmer" />
-                <div className="nh-mobile-container">
-                  <h2>{m.title}</h2>
-                  <div className="nh-wrapper">
-                    <button type="button">查看</button>
-                    <button type="button">AI规划</button>
-                  </div>
-                </div>
-              </section>
-            ))}
-          </main>
-        </div>
       )}
 
       {/* 主体：滚动吸附容器 */}

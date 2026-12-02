@@ -4,12 +4,12 @@ import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import { loadSelectedProductsFromServer, getSelectedProducts } from './utils/selectedProducts'
 import { trackPageView } from './utils/analytics'
+import Home from './pages/Home'
 import Footer from './components/Footer'
 import AppHeader from './components/common/AppHeader'
 
 // ── 路由级代码分割：按需加载页面组件 ──
 // 首页保持同步加载（首屏），其余页面全部 lazy import
-const Home = lazy(() => import('./pages/Home'))
 const Admin = lazy(() => import('./pages/Admin'))
 const Upload = lazy(() => import('./pages/Upload'))
 const Login = lazy(() => import('./pages/Login'))

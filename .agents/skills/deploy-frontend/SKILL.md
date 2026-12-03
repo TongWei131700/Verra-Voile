@@ -1,9 +1,13 @@
 ---
 name: deploy-frontend
-description: 通过阿里云 Workbench 构建、验证并上线 Verra Voile 前端 SSG 版本。
+description: 签名发布并验证 Verra Voile 前端 SSG 版本，或通过 Workbench 恢复生产服务。
 ---
 
 # 前端部署
+
+日常发布从前端仓库运行 `npm run deploy:frontend`。前后端一起发布运行 `npm run deploy`。命令签署已提交的版本，等待生产服务器返回实际结果。详见 [生产部署](../../../scripts/release/README.md)。
+
+## Workbench 恢复
 
 生产站点为 https://www.europewedding.cn/。使用已有的阿里云 Workbench 终端，以 `admin` 公钥会话操作。发布根目录为 `/var/www/verra-voile-releases`，站点配置为 `/etc/nginx/sites-enabled/verra-voile`。发布前用 `sudo -n nginx -T` 核对当前站点的 root。公网 SSH 若在认证前断开，直接使用 Workbench。服务器禁用 root 和密码登录。
 

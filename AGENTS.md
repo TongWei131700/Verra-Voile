@@ -2,6 +2,10 @@
 
 本仓库负责婚礼商城的 React、TypeScript 和 Vite 客户端。路由在 `src/App.tsx`，页面在 `src/pages/`，跨页面的购物车和 API 逻辑在 `src/utils/`。后端位于同级仓库 `../Verra-Voile-End`。项目技能见 [SKILLS.md](SKILLS.md)。
 
+## 生产发布
+
+用户说「部署」时，从本仓库运行 `npm run deploy`，依次部署后端和前端。用户指定一端时，运行 `npm run deploy:frontend` 或 `npm run deploy:backend`。核对目标提交后提交签名请求并等待公网回执，详见 [生产部署](scripts/release/README.md)。Workbench 用于安装和故障恢复。
+
 ## 规格驱动开发（SDD）
 
 使用 Node.js 22.20 或更高版本（推荐 24）。首次开发或锁文件更新后运行 `npm ci`。通过 `npm run spec -- <命令>` 调用本仓库锁定的 OpenSpec CLI。

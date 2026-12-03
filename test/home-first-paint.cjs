@@ -52,6 +52,13 @@ test('预渲染首页在客户端启动及封面失败时保持分类可用', as
           await page.waitForFunction(() => document.querySelector('link[rel="canonical"]') && performance.getEntriesByType("resource").some(entry => /\/assets\/main-.*\.js$/.test(entry.name)))
           await page.waitForFunction(() => [...document.querySelectorAll('.nh-intro a[href="/destinations"]')].some(link => link.getClientRects().length))
           await page.waitForNetworkIdle({ concurrency: 1, timeout: 10000 })
+          await page.waitForFunction(() => {
+            const link = [...document.querySelectorAll('.nh-intro a[href="/destinations"]')]
+              .find(element => element.getClientRects().length)
+            const card = link?.closest('.nh-item, .nh-mobile-only')
+            return card && document.documentElement.style.getPropertyValue('--vh') === `${innerHeight * 0.01}px`
+              && !card.getAnimations().some(animation => animation.playState === 'running')
+          })
           assert.ok(slowCover, '目的地封面请求应仍在等待')
           assert.ok(otherCoverLoaded, '其它封面应已成功加载')
           const card = () => page.evaluate(() => {

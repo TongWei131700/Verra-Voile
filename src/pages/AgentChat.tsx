@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useLayoutEffect, Fragment } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { io, Socket } from 'socket.io-client'
 import Seo from '../components/Seo'
+import logoUrl from '../assets/europewedding-logo.png'
 import type { AgentReference } from '../components/AgentExperience'
 import ThinkingTypewriter from '../components/ThinkingTypewriter'
 import ProgressiveReply from '../components/ProgressiveReply'
@@ -946,7 +947,10 @@ export default function AgentChat({ embedded = false, pageReference = null, onRe
         ]}
       />}
       <div className="agent-header">
-        <div className="agent-pad__identity"><img src="/agent-thinking.gif" alt="" /><div><h2 className="agent-title">你的婚礼灵感助手</h2><span>EUROPE WEDDING · AI CONCIERGE</span></div></div>
+        <div className="agent-pad__identity">
+          <img src={logoUrl} alt="欧婚纪" />
+          <div><h2 className="agent-title">你的婚礼灵感助手</h2><span>EUROPE WEDDING · AI CONCIERGE</span></div>
+        </div>
         <div className="agent-pad__actions">
           <button className={`agent-clear${messages.length === 0 ? ' agent-clear--hidden' : ''}`} onClick={clearChat}>新对话</button>
           <button className="agent-pad__resize" onClick={() => setPadExpanded(v => !v)} aria-label={padExpanded ? '恢复面板大小' : '展开大屏'} title={padExpanded ? '恢复面板大小' : '展开大屏'}>{padExpanded ? '↙' : '↗'}</button>

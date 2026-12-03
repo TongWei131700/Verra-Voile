@@ -16630,7 +16630,7 @@ a.agent-card-wide:hover .agent-card-wide__arrow {
 .agent-pad > .agent-header,.agent-pad > .agent-messages,.agent-pad > .agent-input { max-width:none; width:100%; border-radius:0; box-shadow:none; box-sizing:border-box; }
 .agent-pad .agent-header { padding:20px 22px; gap:10px; background:#fcfbf8; justify-content:space-between; }
 .agent-pad__identity { display:flex; gap:10px; align-items:center; min-width:0; }
-.agent-pad__identity > img { width:42px; height:42px; object-fit:contain; border-radius:50%; background:#f1ecdf; }
+.agent-pad__identity > img { width:42px; height:42px; flex:none; padding:4px; box-sizing:border-box; object-fit:contain; border-radius:50%; background:#f1ecdf; }
 .agent-pad .agent-title { margin:0 0 5px; font-size:15px; font-weight:500; color:#414c40; }
 .agent-pad__identity span { font-size:8px; letter-spacing:1.3px; color:#929787; }
 .agent-pad__actions { display:flex; align-items:center; gap:6px; }

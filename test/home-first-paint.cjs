@@ -21,6 +21,34 @@ test('预渲染首页在客户端启动及封面失败时保持分类可用', as
   try {
     const browser = await puppeteer.launch({ headless: true })
     try {
+      const staticPage = await browser.newPage()
+      try {
+        await staticPage.setJavaScriptEnabled(false)
+        await staticPage.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'domcontentloaded' })
+        assert.match(await staticPage.title(), /欧洲目的地婚礼策划与旅拍/)
+        const readMeta = selector => staticPage.$eval(selector, tag => tag.content)
+        assert.match(await readMeta('meta[name="description"]'), /城堡、庄园/)
+        assert.match(await readMeta('meta[property="og:image"]'), /^https:\/\/europewedding\.cn\/assets\/cover-destination-/)
+        const canonical = await staticPage.$eval('link[rel="canonical"]', tag => tag.href)
+        assert.equal(canonical, 'https://europewedding.cn/')
+        const entities = await staticPage.$$eval('script[type="application/ld+json"]', scripts =>
+          scripts.flatMap(script => JSON.parse(script.textContent)['@graph'] ?? []))
+        const organization = entities.find(entity => entity['@type'] === 'Organization')
+        const site = entities.find(entity => entity['@type'] === 'WebSite')
+        assert.equal(organization?.url, canonical)
+        assert.equal(site?.url, canonical)
+        assert.equal(site.publisher['@id'], organization['@id'])
+        const guide = await staticPage.$eval('section.nh-planning-guide', section => ({
+          title: section.querySelector('h2').textContent,
+          visible: section.getClientRects().length > 0,
+          links: Array.from(section.querySelectorAll('a'), link => link.getAttribute('href')),
+        }))
+        assert.equal(guide.title, '如何筹备欧洲目的地婚礼？')
+        assert.ok(guide.visible)
+        assert.deepEqual(guide.links, ['/destinations/italy', '/destinations/france', '/destinations', '/wedding-team', '/photography', '/travel-photo'])
+      } finally {
+        await staticPage.close()
+      }
       for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
         const page = await browser.newPage()
         try {

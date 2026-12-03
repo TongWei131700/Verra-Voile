@@ -47,6 +47,32 @@ const COVER_OVERRIDES: Record<string, string> = {
   'travel-photo': coverTravelPhoto,
 }
 
+const HOME_URL = 'https://europewedding.cn/'
+const HOME_DESCRIPTION = '欧婚纪（EuropeWedding）是欧洲目的地婚礼与旅拍规划平台。按国家浏览城堡、庄园等婚礼场地，比较策划团队、摄影、花艺、礼服和宴席，整理婚礼与旅拍方案。'
+const HOME_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${HOME_URL}#organization`,
+      name: '欧婚纪',
+      alternateName: 'EuropeWedding',
+      url: HOME_URL,
+      logo: new URL(logoUrl, HOME_URL).href,
+      description: HOME_DESCRIPTION,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${HOME_URL}#website`,
+      url: HOME_URL,
+      name: '欧婚纪',
+      alternateName: 'EuropeWedding',
+      inLanguage: 'zh-CN',
+      publisher: { '@id': `${HOME_URL}#organization` },
+    },
+  ],
+}
+
 export default function Home() {
   const navigate = useNavigate()
   const [images, setImages] = useState<Record<string, string>>(COVER_OVERRIDES)
@@ -193,45 +219,13 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="欧婚纪 · 欧洲目的地婚礼全程策划"
-        description="欧婚纪（EuropeWedding）提供欧洲 12 国 50+ 城市目的地婚礼全程策划服务，涵盖场地甄选、婚礼团队、花卉布置、礼服定制、摄影摄像、酒水宴席六大模块一站式服务。"
-        keywords="欧婚纪, 欧洲婚礼, 目的地婚礼, 海外婚礼, 婚礼策划, 意大利婚礼, 法国婚礼"
-        structuredData={[
-          {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "欧婚纪",
-            "alternateName": "EuropeWedding",
-            "url": "https://europewedding.cn",
-            "logo": "https://europewedding.cn/logo.png",
-            "description": "欧洲 12 国 50+ 城市目的地婚礼全程策划平台，涵盖场地甄选、婚礼团队、花卉布置、礼服定制、摄影摄像、酒水宴席六大模块。",
-            "address": {
-              "@type": "PostalAddress",
-              "addressCountry": "CN"
-            },
-            "sameAs": [],
-            "areaServed": [
-              { "@type": "Country", "name": "Italy" },
-              { "@type": "Country", "name": "France" },
-              { "@type": "Country", "name": "Spain" },
-              { "@type": "Country", "name": "Greece" },
-              { "@type": "Country", "name": "United Kingdom" }
-            ],
-            "knowsAbout": ["目的地婚礼", "婚礼策划", "婚礼花卉", "婚纱礼服", "婚礼摄影", "婚礼酒水"]
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "EuropeWedding",
-            "url": "https://europewedding.cn",
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": "https://europewedding.cn/destinations?search={search_term_string}",
-              "query-input": "required name=search_term_string"
-            }
-          }
-        ]}
+        title="欧婚纪 · 欧洲目的地婚礼策划与旅拍"
+        description={HOME_DESCRIPTION}
+        ogImage={coverDest}
       />
+      <script type="application/ld+json">
+        {JSON.stringify(HOME_SCHEMA).replace(/</g, '\\u003c')}
+      </script>
       {/* 顶部固定导航（仿 villapiccolomini） */}
       <header className="nh-header">
         <div className="nh-container">
@@ -285,7 +279,7 @@ export default function Home() {
 
       {/* 主体：滚动吸附容器 */}
       <main ref={mainRef} className="nh-intro">
-        <h1 className="nh-sr-only">欧洲目的地婚礼 — 场地·团队·花卉·礼服·摄影·酒水一站式策划</h1>
+        <h1 className="nh-sr-only">欧婚纪 · 欧洲目的地婚礼策划与旅拍</h1>
         {/* 桌面端：每屏三块面板并排，七模块分三屏 */}
         <section className="nh-desktop-only">
           {MODULES.slice(0, 3).map(m => (
@@ -339,6 +333,18 @@ export default function Home() {
             )}
           </section>
         ))}
+        <section className="nh-planning-guide" aria-labelledby="nh-planning-title">
+          <div>
+            <h2 id="nh-planning-title">如何筹备欧洲目的地婚礼？</h2>
+            <p>{HOME_DESCRIPTION}</p>
+            <dl>
+              <dt>先决定婚礼在哪里办</dt>
+              <dd>先确定月份和宾客人数，再比较<Link to="/destinations/italy">意大利婚礼场地</Link>、<Link to="/destinations/france">法国婚礼场地</Link>或<Link to="/destinations">其他欧洲婚礼目的地</Link>。看场地时，确认交通、住宿以及下雨时的室内备选方案。</dd>
+              <dt>再安排当地服务</dt>
+              <dd>带上日期、人数和预算联系<Link to="/wedding-team">婚礼策划团队</Link>，确认报价包含的项目，再按仪式语言和拍摄风格选择<Link to="/photography">婚礼摄影</Link>。如果还想安排婚礼前后的拍摄，可以另外浏览<Link to="/travel-photo">欧洲旅拍</Link>。</dd>
+            </dl>
+          </div>
+        </section>
       </main>
 
       {/* 登录/注册弹窗 */}

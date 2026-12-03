@@ -48,7 +48,7 @@ const COVER_OVERRIDES: Record<string, string> = {
 }
 
 const HOME_URL = 'https://europewedding.cn/'
-const HOME_DESCRIPTION = '欧婚纪（EuropeWedding）是欧洲目的地婚礼与旅拍规划平台。按国家浏览城堡、庄园等婚礼场地，比较策划团队、摄影、花艺、礼服和宴席，整理婚礼与旅拍方案。'
+const HOME_DESCRIPTION = '欧婚纪（EuropeWedding）专注欧洲目的地婚礼与旅拍。浏览意大利、法国等地的城堡和庄园婚礼场地，比较当地策划团队与摄影师，规划你的欧洲婚礼。'
 const HOME_SCHEMA = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -209,6 +209,7 @@ export default function Home() {
   const renderItemContent = (m: ModuleDef) => (
     <div className="nh-content">
       <h2>{m.title}</h2>
+      {m.id === 'destination' && <p className="nh-home-summary">{HOME_DESCRIPTION}</p>}
       <div className="nh-wrapper">
         <Link to={m.route} className="nh-cta-link" onClick={() => navigateFromHome(m.route)}>查看</Link>
         <button type="button" onClick={handleConsult} style={{ color: '#fff' }}>AI规划</button>
@@ -223,6 +224,7 @@ export default function Home() {
         description={HOME_DESCRIPTION}
         ogImage={coverDest}
       />
+      <meta name="robots" content="max-image-preview:large" />
       <script type="application/ld+json">
         {JSON.stringify(HOME_SCHEMA).replace(/</g, '\\u003c')}
       </script>
@@ -318,6 +320,7 @@ export default function Home() {
           <section key={m.id} className="nh-mobile-only" style={itemStyle(m.id)}>
             <div className="nh-mobile-container">
               <h2>{m.title}</h2>
+              {m.id === 'destination' && <p className="nh-home-summary">{HOME_DESCRIPTION}</p>}
               <div className="nh-wrapper">
                 <Link to={m.route} className="nh-cta-link" onClick={() => navigateFromHome(m.route)}>查看</Link>
                 <button type="button" onClick={handleConsult} style={{ color: '#fff' }}>AI规划</button>
@@ -336,7 +339,6 @@ export default function Home() {
         <section className="nh-planning-guide" aria-labelledby="nh-planning-title">
           <div>
             <h2 id="nh-planning-title">如何筹备欧洲目的地婚礼？</h2>
-            <p>{HOME_DESCRIPTION}</p>
             <dl>
               <dt>先决定婚礼在哪里办</dt>
               <dd>先确定月份和宾客人数，再比较<Link to="/destinations/italy">意大利婚礼场地</Link>、<Link to="/destinations/france">法国婚礼场地</Link>或<Link to="/destinations">其他欧洲婚礼目的地</Link>。看场地时，确认交通、住宿以及下雨时的室内备选方案。</dd>
@@ -344,6 +346,7 @@ export default function Home() {
               <dd>带上日期、人数和预算联系<Link to="/wedding-team">婚礼策划团队</Link>，确认报价包含的项目，再按仪式语言和拍摄风格选择<Link to="/photography">婚礼摄影</Link>。如果还想安排婚礼前后的拍摄，可以另外浏览<Link to="/travel-photo">欧洲旅拍</Link>。</dd>
             </dl>
           </div>
+          <img className="nh-planning-photo" src={coverDest} alt="花拱旁身穿长拖尾婚纱的新娘" width={1080} height={1618} loading="lazy" decoding="async" />
         </section>
       </main>
 

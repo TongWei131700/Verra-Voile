@@ -27,8 +27,24 @@ test('预渲染首页在客户端启动及封面失败时保持分类可用', as
         await staticPage.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'domcontentloaded' })
         assert.match(await staticPage.title(), /欧洲目的地婚礼策划与旅拍/)
         const readMeta = selector => staticPage.$eval(selector, tag => tag.content)
-        assert.match(await readMeta('meta[name="description"]'), /城堡、庄园/)
-        assert.match(await readMeta('meta[property="og:image"]'), /^https:\/\/europewedding\.cn\/assets\/cover-destination-/)
+        const summary = await readMeta('meta[name="description"]')
+        assert.match(summary, /专注欧洲目的地婚礼与旅拍/)
+        const preview = await readMeta('meta[property="og:image"]')
+        assert.match(preview, /^https:\/\/europewedding\.cn\/assets\/cover-destination-/)
+        assert.equal(await readMeta('meta[name="robots"]'), 'max-image-preview:large')
+        const photo = await staticPage.$eval('.nh-planning-photo', image => ({
+          src: image.getAttribute('src'), alt: image.alt, loading: image.loading,
+        }))
+        assert.equal(new URL(photo.src, 'https://europewedding.cn/').href, preview)
+        assert.ok(photo.alt)
+        assert.equal(photo.loading, 'lazy')
+        for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+          await staticPage.setViewport(viewport)
+          const aboveFold = await staticPage.$$eval('.nh-home-summary', summaries => summaries
+            .filter(text => text.getClientRects().length && text.getBoundingClientRect().bottom <= innerHeight)
+            .map(text => text.textContent))
+          assert.deepEqual(aboveFold, [summary])
+        }
         const canonical = await staticPage.$eval('link[rel="canonical"]', tag => tag.href)
         assert.equal(canonical, 'https://europewedding.cn/')
         const entities = await staticPage.$$eval('script[type="application/ld+json"]', scripts =>

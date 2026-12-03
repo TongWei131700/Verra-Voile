@@ -16717,10 +16717,23 @@ a.agent-card-wide:hover .agent-card-wide__arrow {
  .agent-pad__actions .agent-pad__hide { padding:8px 5px; }
 }
 
+.nh-home-summary {
+  max-width: 30ch;
+  margin: 0 1rem;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  background: rgba(29, 24, 21, 0.83);
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  line-height: 1.65;
+  text-align: center;
+}
+
 .nh-intro .nh-planning-guide {
   scroll-snap-align: start;
   min-height: 100%;
   display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
   align-items: center;
   padding: clamp(5rem, 10vh, 8rem) clamp(1.5rem, 8vw, 7rem) 3rem;
   background: #f6f0e7;
@@ -16751,4 +16764,23 @@ a.agent-card-wide:hover .agent-card-wide__arrow {
   color: #62452f;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.nh-planning-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+@media (max-width: 767px) {
+  .nh-intro .nh-planning-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nh-planning-photo {
+    aspect-ratio: 4 / 3;
+  }
 }

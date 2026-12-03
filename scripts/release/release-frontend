@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Installed by the operator in /usr/local/libexec/verra-deploy.
+set -euo pipefail
+
+if [[ $# != 3 || ! $2 =~ ^[0-9a-f]{40}$ || -z $3 ]]; then
+  echo 'Usage: release-frontend CHECKOUT COMMIT_SHA REQUEST_ID' >&2
+  exit 2
+fi
+
+cd -- "$1"
+if [[ $(git rev-parse --verify HEAD) != "$2" ]]; then
+  echo 'Frontend checkout differs from the signed release commit.' >&2
+  exit 1
+fi
+echo "Building frontend commit $2 for request $3"
+bash /usr/local/libexec/verra-deploy/build-frontend.sh
+exec python3 /usr/local/libexec/verra-deploy/activate-frontend.py "$PWD/dist" "$2"

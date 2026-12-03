@@ -1,0 +1,16 @@
+[Unit]
+Description=Process signed Verra Voile release requests
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=verra-deploy
+Group=verra-deploy
+Environment=HOME=/var/lib/verra-deploy
+Environment=PATH=/opt/verra-deploy-node/bin:/usr/local/bin:/usr/bin:/bin
+Environment=GIT_TERMINAL_PROMPT=0
+EnvironmentFile=-/etc/verra-deploy/worker.env
+ExecStart=/usr/bin/python3 -B /usr/local/libexec/verra-deploy/worker.py
+TimeoutStartSec=2h
+UMask=0022

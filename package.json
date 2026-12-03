@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "deploy": "npm run deploy:backend && npm run deploy:frontend",
+    "deploy:frontend": "python3 scripts/release/request.py frontend",
+    "deploy:backend": "python3 scripts/release/request.py backend",
     "spec": "openspec",
     "spec:check": "node .github/require-specs.mjs && openspec validate --all --strict --no-interactive && openspec validate --archived --strict --no-interactive",
     "dev": "vite",

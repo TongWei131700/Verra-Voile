@@ -32,18 +32,12 @@ test('预渲染首页在客户端启动及封面失败时保持分类可用', as
         const preview = await readMeta('meta[property="og:image"]')
         assert.match(preview, /^https:\/\/europewedding\.cn\/assets\/cover-destination-/)
         assert.equal(await readMeta('meta[name="robots"]'), 'max-image-preview:large')
-        const photo = await staticPage.$eval('.nh-planning-photo', image => ({
-          src: image.getAttribute('src'), alt: image.alt, loading: image.loading,
-        }))
-        assert.equal(new URL(photo.src, 'https://europewedding.cn/').href, preview)
-        assert.ok(photo.alt)
-        assert.equal(photo.loading, 'lazy')
+        assert.equal(await staticPage.$('.nh-home-summary, .nh-planning-guide, .nh-planning-photo'), null)
         for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
           await staticPage.setViewport(viewport)
-          const aboveFold = await staticPage.$$eval('.nh-home-summary', summaries => summaries
-            .filter(text => text.getClientRects().length && text.getBoundingClientRect().bottom <= innerHeight)
-            .map(text => text.textContent))
-          assert.deepEqual(aboveFold, [summary])
+          const routes = await staticPage.$$eval('.nh-intro a.nh-cta-link', links =>
+            links.filter(link => link.getClientRects().length).map(link => link.getAttribute('href')))
+          assert.deepEqual(routes, ['/destinations', '/wedding-team', '/flowers', '/dresses', '/photography', '/wine', '/travel-photo'])
         }
         const canonical = await staticPage.$eval('link[rel="canonical"]', tag => tag.href)
         assert.equal(canonical, 'https://europewedding.cn/')
@@ -54,14 +48,6 @@ test('预渲染首页在客户端启动及封面失败时保持分类可用', as
         assert.equal(organization?.url, canonical)
         assert.equal(site?.url, canonical)
         assert.equal(site.publisher['@id'], organization['@id'])
-        const guide = await staticPage.$eval('section.nh-planning-guide', section => ({
-          title: section.querySelector('h2').textContent,
-          visible: section.getClientRects().length > 0,
-          links: Array.from(section.querySelectorAll('a'), link => link.getAttribute('href')),
-        }))
-        assert.equal(guide.title, '如何筹备欧洲目的地婚礼？')
-        assert.ok(guide.visible)
-        assert.deepEqual(guide.links, ['/destinations/italy', '/destinations/france', '/destinations', '/wedding-team', '/photography', '/travel-photo'])
       } finally {
         await staticPage.close()
       }

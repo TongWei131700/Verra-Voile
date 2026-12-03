@@ -3,7 +3,7 @@ Description=Check for signed Verra Voile releases
 
 [Timer]
 OnBootSec=30s
-OnUnitInactiveSec=45s
+OnUnitInactiveSec=180s
 AccuracySec=5s
 Unit=verra-deploy.service
 

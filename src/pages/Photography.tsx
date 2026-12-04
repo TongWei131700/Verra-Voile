@@ -334,7 +334,7 @@ export default function Photography() {
             const count = allProducts.filter(p => p.country === country).length
             return `精选${country}${count}位专业婚礼摄影师，提供婚礼跟拍、航拍、婚纱照等影像服务。EuropeWedding 在${country}为您安排资深摄影师，留下最美的婚礼回忆。`
           }
-          return '欧洲专业婚礼摄影师团队，提供婚礼跟拍、航拍、婚纱照等全方位影像服务。EuropeWedding 提供场地甄选、婚礼团队、花卉布置、礼服定制、摄影摄像、酒水宴席六大模块一站式服务。'
+          return '按国家和拍摄风格寻找欧洲婚礼摄影师。浏览摄影师的婚礼作品集和个人介绍，比较不同镜头下的仪式与人物。'
         })()}
         keywords="婚礼摄影, 婚礼跟拍, 欧洲婚礼摄影, 目的地婚礼跟拍, 婚礼航拍"
         structuredData={allProducts.length > 0 ? {

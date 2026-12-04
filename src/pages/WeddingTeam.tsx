@@ -366,7 +366,7 @@ export default function WeddingTeam() {
             const count = allCompanies.filter(c => c.country === country).length
             return `精选${country}${count}支专业婚礼团队，提供从场地甄选到全程执行的一站式服务。EuropeWedding 在${country}热门城市为您安排资深策划团队。`
           }
-          return '欧洲专业婚礼策划团队，提供一站式目的地婚礼服务，从场地甄选到全程执行。EuropeWedding 涵盖场地甄选、婚礼团队、花卉布置、礼服定制、摄影摄像、酒水宴席六大模块。'
+          return '寻找熟悉婚礼目的地的欧洲策划团队。按国家和服务特色筛选策划公司，浏览过往婚礼作品，了解各团队的服务项目。'
         })()}
         keywords="婚礼团队, 婚礼策划, 欧洲婚礼策划, 目的地婚礼团队, 婚礼统筹"
         structuredData={allCompanies.length > 0 ? {

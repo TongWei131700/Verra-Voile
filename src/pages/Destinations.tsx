@@ -338,7 +338,7 @@ export default function Destinations() {
             const count = allVenues.filter(v => v.country === country).length
             return `精选${country}${count}处目的地婚礼场地，涵盖城堡、别墅、庄园等多种类型。EuropeWedding 提供场地甄选、婚礼团队、花卉布置、礼服定制、摄影摄像、酒水宴席六大模块一站式服务。`
           }
-          return '精选欧洲12国50+城市目的地婚礼场地，涵盖意大利、法国、西班牙、希腊等浪漫婚礼目的地。EuropeWedding 提供场地甄选、婚礼团队、花卉布置、礼服定制、摄影摄像、酒水宴席六大模块一站式服务。'
+          return '在意大利、法国等欧洲目的地寻找婚礼场地。按国家和场地类型筛选城堡、庄园或别墅，查看场地照片、位置与特色。'
         })()}
         keywords={(() => {
           const baseKeywords = ['目的地婚礼', '欧洲婚礼', '海外婚礼', '目的地婚礼场地']

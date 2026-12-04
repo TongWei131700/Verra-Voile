@@ -516,7 +516,7 @@ export default function Flowers() {
     <div className="cd-page">
       <Seo
         title="婚礼花卉"
-        description="欧洲顶级花艺师团队，为目的地婚礼打造精致花卉装饰，从手捧花到宴会花艺设计。EuropeWedding 提供场地甄选、婚礼团队、花卉布置、礼服定制、摄影摄像、酒水宴席六大模块一站式服务。"
+        description="浏览欧洲婚礼花艺工作室的作品与花艺产品。按国家和服务特色寻找花店，查看手捧花和婚礼现场布置的设计。"
         keywords="婚礼花卉, 婚礼花艺, 欧洲婚礼花束, 目的地婚礼花卉, 手捧花"
         structuredData={allCompanies.length > 0 ? {
           "@context": "https://schema.org",

@@ -33,11 +33,20 @@ test('预渲染首页在客户端启动及封面失败时保持分类可用', as
         assert.match(preview, /^https:\/\/europewedding\.cn\/assets\/cover-destination-/)
         assert.equal(await readMeta('meta[name="robots"]'), 'max-image-preview:large')
         assert.equal(await staticPage.$('.nh-home-summary, .nh-planning-guide, .nh-planning-photo'), null)
-        for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+        const categories = [
+          ['欧洲城堡', '/destinations'], ['婚礼团队', '/wedding-team'], ['花卉', '/flowers'],
+          ['礼服', '/dresses'], ['摄影', '/photography'], ['酒水宴席', '/wine'], ['欧洲旅拍', '/travel-photo'],
+        ]
+        for (const viewport of [{ width: 1280, height: 800 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
           await staticPage.setViewport(viewport)
-          const routes = await staticPage.$$eval('.nh-intro a.nh-cta-link', links =>
-            links.filter(link => link.getClientRects().length).map(link => link.getAttribute('href')))
-          assert.deepEqual(routes, ['/destinations', '/wedding-team', '/flowers', '/dresses', '/photography', '/wine', '/travel-photo'])
+          const headings = await staticPage.$$eval('.nh-intro h2 a', links => links
+            .filter(link => link.getClientRects().length)
+            .map(link => [link.innerText.trim(), link.getAttribute('href')]))
+          assert.deepEqual(headings, categories)
+          const buttons = await staticPage.$$eval('.nh-intro a.nh-cta-link', links => links
+            .filter(link => link.getClientRects().length)
+            .map(link => [link.innerText.trim(), link.getAttribute('href')]))
+          assert.deepEqual(buttons, categories.map(([, route]) => ['查看', route]))
         }
         const canonical = await staticPage.$eval('link[rel="canonical"]', tag => tag.href)
         assert.equal(canonical, 'https://europewedding.cn/')

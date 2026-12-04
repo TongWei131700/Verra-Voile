@@ -257,9 +257,7 @@ export default function TravelPhoto() {
             const count = allAttractions.filter(a => a.country === country).length
             return `精选${country}${count}处旅拍景点，提供专业婚礼拍摄、旅拍摄影服务。EuropeWedding 在${country}热门城市为您安排资深摄影师，留下最美的旅拍回忆。`
           }
-          const countries = Array.from(new Set(allAttractions.map(a => a.country).filter(Boolean)))
-          const countryList = countries.join('、')
-          return `EuropeWedding 欧洲旅拍服务，覆盖${countryList || '欧洲多国'}等热门目的地，在${allAttractions.length}处著名景点提供专业婚礼拍摄、旅拍摄影服务，留下最美的欧洲旅拍回忆。`
+          return '探索适合欧洲婚纱旅拍的景点。按国家浏览，也可以搜索城市或景点名称，查看当地拍摄建议和摄影师推荐。'
         })()}
         keywords={(() => {
           if (selectedCountries.size === 1) {

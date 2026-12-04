@@ -399,7 +399,7 @@ export default function Dresses() {
     <div className="cd-page">
       <Seo
         title="婚纱礼服"
-        description="精选欧洲顶级婚纱品牌高定礼服，为新娘打造完美婚纱。EuropeWedding 提供场地甄选、婚礼团队、花卉布置、礼服定制、摄影摄像、酒水宴席六大模块一站式目的地婚礼服务。"
+        description="按系列和风格挑选婚纱礼服。浏览不同款式的照片，查看每件礼服的设计介绍与细节，寻找适合婚礼的造型。"
         keywords="婚纱礼服, 欧洲婚纱, 高定礼服, 目的地婚礼婚纱, 新娘礼服"
         structuredData={allProducts.length > 0 ? {
           "@context": "https://schema.org",

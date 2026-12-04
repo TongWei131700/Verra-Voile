@@ -206,11 +206,20 @@ export default function Home() {
     if (cache) delete cache[path]
   }
 
-  const renderItemContent = (m: ModuleDef) => (
-    <div className="nh-content">
-      <h2>{m.title}</h2>
+  const renderItemContent = (m: ModuleDef, containerClass = 'nh-content') => (
+    <div className={containerClass}>
+      <h2>
+        <Link to={m.route} onClick={() => navigateFromHome(m.route)}>{m.title}</Link>
+      </h2>
       <div className="nh-wrapper">
-        <Link to={m.route} className="nh-cta-link" onClick={() => navigateFromHome(m.route)}>查看</Link>
+        <Link
+          to={m.route}
+          className="nh-cta-link"
+          aria-label={`查看${m.title}`}
+          onClick={() => navigateFromHome(m.route)}
+        >
+          查看
+        </Link>
         <button type="button" onClick={handleConsult} style={{ color: '#fff' }}>AI规划</button>
       </div>
     </div>
@@ -317,13 +326,7 @@ export default function Home() {
         {/* 移动端：每个模块独立一屏 */}
         {MODULES.map((m, idx) => (
           <section key={m.id} className="nh-mobile-only" style={itemStyle(m.id)}>
-            <div className="nh-mobile-container">
-              <h2>{m.title}</h2>
-              <div className="nh-wrapper">
-                <Link to={m.route} className="nh-cta-link" onClick={() => navigateFromHome(m.route)}>查看</Link>
-                <button type="button" onClick={handleConsult} style={{ color: '#fff' }}>AI规划</button>
-              </div>
-            </div>
+            {renderItemContent(m, 'nh-mobile-container')}
             {idx < MODULES.length - 1 && (
               <div className="nh-scroll-hint">
                 <svg className="nh-scroll-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

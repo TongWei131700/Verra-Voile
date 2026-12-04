@@ -10552,6 +10552,10 @@ footer .copy { margin-top: 16px; opacity: 0.5; font-size: 11px; letter-spacing: 
   text-align: center;
   margin: 0;
 }
+.nh-intro h2 a {
+  color: inherit;
+  text-decoration: none;
+}
 .nh-wrapper {
   display: flex;
   flex-direction: column;

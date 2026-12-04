@@ -373,7 +373,7 @@ export default function Wine() {
     <div className="cd-page">
       <Seo
         title="酒水宴席"
-        description="精选欧洲各产区葡萄酒与香槟，为婚礼宴席提供专业酒水搭配方案。EuropeWedding 提供场地甄选、婚礼团队、花卉布置、礼服定制、摄影摄像、酒水宴席六大模块一站式服务。"
+        description="为婚礼宴席挑选葡萄酒与香槟。浏览不同产地、类型和年份的酒款，查看酒款介绍和规格，比较宴席用酒的选择。"
         keywords="婚礼酒水, 婚礼香槟, 欧洲婚礼用酒, 目的地婚礼宴席, 葡萄酒"
         structuredData={products.length > 0 ? {
           "@context": "https://schema.org",

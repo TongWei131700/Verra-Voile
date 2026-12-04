@@ -474,14 +474,14 @@ export default function AgentChat({ embedded = false, pageReference = null, onRe
   }
 
   const renderContent = (text: string, tableData?: Map<number, string>) => {
-    // 1. 按 [TABLE_N] 标记分割（后端保证标记准确）
+    // 优先识别编号占位符和原始标记后的连续 Markdown 表格行。
     const segments: { type: 'text' | 'table' | 'card'; content: string }[] = []
-    const markerRegex = /\[TABLE_(\d+)\]/g
+    const markerRegex = /\[TABLE_(\d+)\]|\[TABLE\]\s*((?:\|[^\r\n]*\|[^\r\n]*)(?:\r?\n[ \t]*\|[^\r\n]*\|[^\r\n]*)+)(?:\s*\[\/TABLE\])?/g
     let lastIdx = 0, m
     while ((m = markerRegex.exec(text)) !== null) {
       if (m.index > lastIdx) segments.push({ type: 'text', content: text.slice(lastIdx, m.index) })
-      const tableIdx = parseInt(m[1])
-      const tableContent = tableData?.get(tableIdx) || tableDataRef.current.get(tableIdx) || ''
+      const tableIdx = Number(m[1])
+      const tableContent = m[2] ?? (tableData?.get(tableIdx) || tableDataRef.current.get(tableIdx) || '')
       segments.push({ type: 'table', content: tableContent })
       lastIdx = markerRegex.lastIndex
     }

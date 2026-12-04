@@ -99,11 +99,44 @@ const assert = require('node:assert/strict');
         const processes = await p.$$eval('.agent-process', nodes => nodes.filter(n => !n.classList.contains('agent-process--active')).map(n => ({ open: n.open, text: n.querySelector('summary').textContent })));
         assert.ok(processes.length >= 3 && processes.every(n => !n.open && n.text.includes('已完成')), 'completed process should be collapsed');
         assert.equal(await p.$$eval('.agent-status-line', nodes => nodes.length), 0, 'active status remains after done');
+        assert.equal(await p.$eval('.agent-table tbody td:last-child', cell => cell.textContent), '€40');
         await p.evaluate(() => [...document.querySelectorAll('.agent-process')].at(-1).querySelector('summary').click());
         assert.ok(await p.$$eval('.agent-process', nodes => nodes.at(-1).open), 'cannot expand process history');
+
+        await p.type('textarea', '比较巴黎婚礼场地');
+        await p.keyboard.press('Enter');
+        await p.waitForFunction(() => window.__sent.filter(x => x[0] === 'chat').length === 4);
+        await p.evaluate(() => {
+            const content = [
+                '巴黎附近有两个场地。',
+                '[TABLE]',
+                '| 场地 | 位置 | 人数 | 报价 |',
+                '| --- | --- | --- | --- |',
+                '| [![阿韦尼庄园](/favicon.ico)](/destinations/example) 百年花园 | 距巴黎1小时 | 20–180 | €8,000 |',
+                '| 肖蒙泰尔城堡 | 距巴黎1小时 | 30–100 | €8,000 |',
+                '可以按人数进一步筛选。',
+            ].join('\n');
+            window.__agentEvent({ type: 'token', content });
+            window.__agentEvent({ type: 'done' });
+        });
+        const checkVenueTable = async () => {
+            await p.waitForFunction(() => document.querySelector('.agent-messages')?.textContent.includes('可以按人数进一步筛选。'));
+            const table = await p.$$eval('.agent-table', tables => {
+                const venue = tables.at(-1);
+                return {
+                    headers: [...venue.querySelectorAll('th')].map(cell => cell.textContent),
+                    rows: [...venue.tBodies[0].rows].map(row => row.cells.length),
+                    image: venue.querySelector('tbody td:first-child img')?.alt,
+                };
+            });
+            assert.deepEqual(table, { headers: ['场地', '位置', '人数', '报价'], rows: [4, 4], image: '阿韦尼庄园' });
+            assert.ok(!(await p.$eval('.agent-messages', el => el.textContent)).includes('[TABLE]'));
+        };
+        await checkVenueTable();
         await p.reload({ waitUntil: 'networkidle0' });
-        assert.equal(await p.$$eval('.agent-msg--user', nodes => nodes.length), 3);
+        assert.equal(await p.$$eval('.agent-msg--user', nodes => nodes.length), 4);
         assert.ok((await p.$eval('.agent-messages', el => el.textContent)).includes('新花朵推荐'));
+        await checkVenueTable();
         console.log((mobile ? 'mobile' : 'desktop') + ': multi-turn scrolling, visible third question, stale-event isolation, tables, duplicate done and reload PASS');
         await p.close();
     }

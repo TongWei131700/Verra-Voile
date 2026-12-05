@@ -65,3 +65,15 @@ h1 { margin: 12px 0 8px; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.
 .radar-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .radar-topics button { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 .radar-topics button[aria-current="page"] { border-color: var(--accent); color: var(--accent); background: var(--tint); font-weight: 700; }
+.interview-form { margin-top: 18px; display: grid; gap: 10px; }
+.interview-form label { font-weight: 650; }
+.interview-form textarea { width: 100%; padding: 10px; resize: vertical; font: inherit; color: var(--text); background: var(--background); border: 1px solid var(--border); border-radius: 8px; }
+.interview-form .actions { flex-wrap: wrap; }
+.interview-entry h3 { margin: 0; }
+.interview-entry h3 button { padding: 0; width: 100%; text-align: left; color: inherit; background: none; border: 0; font-weight: 700; }
+.interview-markdown { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border); overflow-x: auto; }
+.interview-markdown h1 { font-size: 1.6rem; letter-spacing: normal; }
+.interview-markdown p { margin: 0.5em 0; color: var(--text); }
+.interview-markdown pre { overflow: auto; padding: 12px; background: var(--background); border-radius: 8px; }
+.interview-markdown :is(th, td) { border: 1px solid var(--border); padding: 5px 10px; }
+.interview-markdown table { border-collapse: collapse; }

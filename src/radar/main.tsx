@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import './radar.css'
+
+const InterviewLibrary = lazy(() => import('./InterviewLibrary'))
 
 type Evidence = { source: string; url: string; stars?: number; observedStarGain?: number | null; points?: number; comments?: number }
 type Brief = { problem: string; approach: string; example?: { language: string; code: string } }
@@ -16,6 +18,8 @@ const radarTopics = {
   node: { title: 'Node.js 每週雷達', label: 'Node.js', description: '追蹤 Node.js runtime，以及 Express、Fastify、NestJS、Koa、Hono、AdonisJS 和 hapi。' },
 }
 type RadarTopic = keyof typeof radarTopics
+const tabLabels = { agent: radarTopics.agent.label, frontend: radarTopics.frontend.label, node: radarTopics.node.label, interview: 'AI 面試題' }
+type RadarTab = keyof typeof tabLabels
 const archiveQuery = (topic: RadarTopic) => '?topic=' + topic
 const formatDate = new Intl.DateTimeFormat('zh-Hant', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' })
 const demo: Report = {
@@ -155,7 +159,8 @@ function ArchivedReport({ item, topic }: { item: ArchivedWeek; topic: RadarTopic
   </details>
 }
 
-function Radar({ topic, chooseTopic }: { topic: RadarTopic; chooseTopic: (value: RadarTopic) => void }) {
+function Radar({ tab, chooseTopic }: { tab: RadarTab; chooseTopic: (value: RadarTab) => void }) {
+  const topic = tab === 'interview' ? 'agent' : tab
   const profile = radarTopics[topic]
   const [reports, setReports] = useState<Report[]>([])
   const [imported, setImported] = useState<Report>()
@@ -168,6 +173,7 @@ function Radar({ topic, chooseTopic }: { topic: RadarTopic; chooseTopic: (value:
   const example = report === demo
 
   useEffect(() => {
+    if (tab === 'interview') return
     const controller = new AbortController()
     async function loadArchive() {
       try {
@@ -183,7 +189,7 @@ function Radar({ topic, chooseTopic }: { topic: RadarTopic; chooseTopic: (value:
     }
     void loadArchive()
     return () => controller.abort()
-  }, [topic])
+  }, [tab, topic])
 
   async function importReports(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.currentTarget.files ?? [])
@@ -213,14 +219,15 @@ function Radar({ topic, chooseTopic }: { topic: RadarTopic; chooseTopic: (value:
         <div className="identity"><span className="mark" aria-hidden="true">◎</span> Weekly AI Agent Radar</div>
         <div className="actions">
           <button type="button" className="theme" onClick={() => setNight(!night)} aria-label={night ? '切換淺色模式' : '切換深色模式'}>{night ? '☀' : '☾'}</button>
-          <label className="import">匯入 JSON<input type="file" accept=".json,application/json" multiple onChange={importReports} /></label>
+          {tab !== 'interview' && <label className="import">匯入 JSON<input type="file" accept=".json,application/json" multiple onChange={importReports} /></label>}
         </div>
       </header>
       <nav className="radar-topics" aria-label="雷達主題">
-        {(Object.keys(radarTopics) as RadarTopic[]).map(key =>
-          <button key={key} type="button" aria-current={topic === key ? 'page' : undefined}
-            onClick={() => chooseTopic(key)}>{radarTopics[key].label}</button>)}
+        {(Object.keys(tabLabels) as RadarTab[]).map(key =>
+          <button key={key} type="button" aria-current={tab === key ? 'page' : undefined}
+            onClick={() => chooseTopic(key)}>{tabLabels[key]}</button>)}
       </nav>
+      {tab === 'interview' ? <Suspense fallback={<p role="status">載入面試題庫…</p>}><InterviewLibrary /></Suspense> : <>
       <section className="hero" aria-labelledby="hero-title">
         {report && <div className="date"><span aria-hidden="true" />{period(report)}{example && <strong>示例資料</strong>}</div>}
         <h1 id="hero-title">{profile.title}</h1>
@@ -244,16 +251,17 @@ function Radar({ topic, chooseTopic }: { topic: RadarTopic; chooseTopic: (value:
           <ReportEntries report={item} />
         </details>)}
       </details>
+      </>}
     </div>
   </main>
 }
 
 function RadarApp() {
-  const [topic, setTopic] = useState<RadarTopic>(() => {
+  const [topic, setTopic] = useState<RadarTab>(() => {
     const current = new URLSearchParams(location.search).get('topic')
-    return current === 'frontend' || current === 'node' ? current : 'agent'
+    return current === 'frontend' || current === 'node' || current === 'interview' ? current : 'agent'
   })
-  return <Radar key={topic} topic={topic} chooseTopic={next => {
+  return <Radar key={topic} tab={topic} chooseTopic={next => {
     const url = new URL(location.href)
     if (next === 'agent') url.searchParams.delete('topic')
     else url.searchParams.set('topic', next)

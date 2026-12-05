@@ -16679,6 +16679,10 @@ a.agent-card-wide:hover .agent-card-wide__arrow {
 .agent-experience-host[hidden] { display:none; }
 .agent-studio--embedded { position:fixed; inset:0; z-index:1100; height:100dvh; background:transparent; pointer-events:none; }
 .agent-studio--embedded .agent-pad { pointer-events:auto; top:22px; bottom:22px; width:min(660px,calc(100vw - 44px)); }
+.agent-studio--embedded .agent-pad,
+.agent-studio--embedded .agent-messages {
+  overscroll-behavior-y: contain;
+}
 .agent-studio--embedded.agent-studio--expanded .agent-pad { width:calc(100% - 56px); }
 .agent-studio--embedded .agent-pad-launcher { pointer-events:auto; }
 .agent-catalog-launcher { position:fixed; right:24px; bottom:100px; z-index:100; display:flex; align-items:center; gap:10px; border:1px solid #e8e9dd; border-radius:20px; background:#fffef9; padding:10px 16px 10px 10px; color:#526047; box-shadow:0 6px 30px #35483020; cursor:pointer; text-align:left; font-family:inherit; }
